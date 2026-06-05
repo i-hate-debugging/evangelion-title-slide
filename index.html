@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evangelion Title Card Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Evangelion Title Card Generator</h1>
+      <p>Create custom Evangelion-style title cards</p>
+    </header>
+
+    <div class="generator">
+      <div class="controls">
+        <div class="input-group">
+          <label for="topText">First Line</label>
+          <input id="topText" type="text" value="neon">
+        </div>
+        <div class="input-group">
+          <label for="midText">Second Line</label>
+          <input id="midText" type="text" value="genesis">
+        </div>
+        <div class="input-group">
+          <label for="botText">Third Line</label>
+          <input id="botText" type="text" value="evangelion">
+        </div>
+        <div class="input-group">
+          <label for="epText">Episode</label>
+          <input id="epText" type="text" value="episode:26">
+        </div>
+        <div class="input-group">
+          <label for="titleText">Title</label>
+          <textarea id="titleText" spellcheck="false">世界の中心でアイを叫んだけもの</textarea>
+        </div>
+        <div class="input-group">
+          <label for="titleAlign">Alignment</label>
+          <select id="titleAlign">
+            <option value="left">Left</option>
+            <option value="center">Center</option>
+            <option value="right" selected>Right</option>
+          </select>
+        </div>
+        <div class="buttons">
+          <button onclick="generate_card()" class="btn-primary">Generate</button>
+          <a download="eva-title.png" target="_blank" href="" onclick="download_card(this)" class="btn-secondary">Download</a>
+        </div>
+      </div>
+      <div class="preview">
+        <canvas id="eva-title" width="900" height="675"></canvas>
+      </div>
+    </div>
+
+    <hr style="margin: 4rem 0; border: 1px solid var(--border); box-shadow: 0 0 6px orange;">
+    <header>
+      <h2>Title Only Generator</h2>
+      <p>Create full-screen centered text</p>
+    </header>
+
+    <div class="generator">
+      <div class="controls">
+        <div class="input-group">
+          <label for="titleOnlyText">Title Text</label>
+          <textarea id="titleOnlyText" spellcheck="false" style="min-height: 150px;">終劇</textarea>
+        </div>
+        <div class="input-group">
+          <label for="titleOnlyFontSize">Font Size</label>
+          <input id="titleOnlyFontSize" type="number" value="120" min="10" max="600">
+        </div>
+        <div class="input-group">
+          <label for="titleOnlyAlignX">Horizontal Alignment</label>
+          <select id="titleOnlyAlignX">
+            <option value="left">Left</option>
+            <option value="center" selected>Center</option>
+            <option value="right">Right</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="titleOnlyAlignY">Vertical Alignment</label>
+          <select id="titleOnlyAlignY">
+            <option value="top">Top</option>
+            <option value="center" selected>Center</option>
+            <option value="bottom">Bottom</option>
+          </select>
+        </div>
+        <div class="input-group" style="display: flex; align-items: center; gap: 1rem; margin-top: 2rem;">
+          <input id="titleOnlyDrawBox" type="checkbox" style="width: 24px; height: 24px; cursor: pointer; box-shadow: none; margin: 0; padding: 0; background: transparent; accent-color: var(--text-primary);">
+          <label for="titleOnlyDrawBox" style="margin: 0; cursor: pointer;">DRAW BOX</label>
+        </div>
+        <div class="buttons">
+          <button onclick="generate_title_only()" class="btn-primary">Generate</button>
+          <a download="eva-title-only.png" target="_blank" href="" onclick="download_title_only(this)" class="btn-secondary">Download</a>
+        </div>
+      </div>
+      <div class="preview">
+        <canvas id="eva-title-only" width="900" height="675"></canvas>
+      </div>
+    </div>
+
+    <hr style="margin: 4rem 0; border: 1px solid var(--border); box-shadow: 0 0 6px orange;">
+    <header>
+      <h2>Table Generator</h2>
+      <p>Create data tables with auto-sizing dimensions</p>
+    </header>
+
+    <div class="generator">
+      <div class="controls">
+        <div class="input-group">
+          <label for="tableText">Table Data (comma-separated)</label>
+          <textarea id="tableText" spellcheck="false" style="min-height: 200px;">Project,Status,Date
+Evangelion Unit-01,Active,2015
+Evangelion Unit-02,Repairs,2015
+MAGI System,Operational,1995</textarea>
+        </div>
+        <div class="input-group">
+          <label for="tableFontSize">Font Size</label>
+          <input id="tableFontSize" type="number" value="60" min="10" max="200">
+        </div>
+        <div class="buttons">
+          <button onclick="generate_table()" class="btn-primary">Generate Table</button>
+          <a download="eva-table.png" target="_blank" href="" onclick="download_table(this)" class="btn-secondary">Download</a>
+        </div>
+      </div>
+      <div class="preview" style="overflow: auto;">
+        <canvas id="eva-table"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/stackblur-canvas/2.7.0/stackblur.min.js" defer></script>
+  <script src="js/eva-title.js" defer></script>
+</body>
+</html>
