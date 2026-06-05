@@ -127,6 +127,40 @@ MAGI System,Operational,1995</textarea>
         <canvas id="eva-table"></canvas>
       </div>
     </div>
+
+    <hr style="margin: 4rem 0; border: 1px solid var(--border); box-shadow: 0 0 6px orange;">
+    <header>
+      <h2>Card Generator</h2>
+      <p>Create text cards with a title and body</p>
+    </header>
+
+    <div class="generator">
+      <div class="controls">
+        <div class="input-group">
+          <label for="cardTitleText">Card Title</label>
+          <input id="cardTitleText" type="text" value="CLASSIFIED INFORMATION">
+        </div>
+        <div class="input-group">
+          <label for="cardBodyText">Body Text</label>
+          <textarea id="cardBodyText" spellcheck="false" style="min-height: 150px;">The Human Instrumentality Project is a secret operation aiming to force the evolution of humanity by merging all human souls into a single entity.</textarea>
+        </div>
+        <div class="input-group">
+          <label for="cardFontSize">Base Font Size</label>
+          <input id="cardFontSize" type="number" value="40" min="10" max="200">
+        </div>
+        <div class="input-group">
+          <label for="cardWidth">Card Width</label>
+          <input id="cardWidth" type="number" value="900" min="300" max="4000">
+        </div>
+        <div class="buttons">
+          <button onclick="generate_card_text()" class="btn-primary">Generate Card</button>
+          <a download="eva-card.png" target="_blank" href="" onclick="download_card_text(this)" class="btn-secondary">Download</a>
+        </div>
+      </div>
+      <div class="preview" style="overflow: auto;">
+        <canvas id="eva-card"></canvas>
+      </div>
+    </div>
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/stackblur-canvas/2.7.0/stackblur.min.js" defer></script>

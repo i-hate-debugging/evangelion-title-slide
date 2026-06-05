@@ -368,3 +368,123 @@ setTimeout(function() {
   return generate_table();
 }, 100);
 
+function draw_card_text(can, title, bodyText, fontSize, cardWidth) {
+  let ctx = can.getContext('2d');
+  let titleFontSize = fontSize * 1.5;
+  let margin = 60;
+  
+  // Measure body text wrapping to calculate height
+  can.width = cardWidth;
+  let bodyMaxWidth = can.width - (margin * 2);
+  
+  ctx.font = `900 ${fontSize}px "Times New Roman",serif`;
+  let paragraphs = bodyText.split('\n');
+  let bodyLines = [];
+  
+  for (let p = 0; p < paragraphs.length; p++) {
+    let words = paragraphs[p].split(' ');
+    if (words.length === 0 || words[0] === "") {
+        bodyLines.push("");
+        continue;
+    }
+    let currentLine = words[0];
+    
+    for (let i = 1; i < words.length; i++) {
+      let word = words[i];
+      let width = ctx.measureText(currentLine + " " + word).width;
+      if (width < bodyMaxWidth) {
+        currentLine += " " + word;
+      } else {
+        bodyLines.push(currentLine);
+        currentLine = word;
+      }
+    }
+    bodyLines.push(currentLine);
+  }
+  
+  let titleHeight = titleFontSize * 1.5;
+  let bodyLineHeight = fontSize * 1.4;
+  let totalBodyHeight = bodyLines.length * bodyLineHeight;
+  
+  // Calculate total canvas height
+  can.height = margin + titleHeight + (fontSize) + totalBodyHeight + margin;
+  
+  // Background
+  ctx.fillStyle = "#000000";
+  ctx.fillRect(0, 0, can.width, can.height);
+  
+  // Glow settings
+  ctx.fillStyle = "#FFFFFF";
+  ctx.strokeStyle = "#FFFFFF";
+  ctx.shadowColor = "orange";
+  ctx.shadowBlur = 6;
+  
+  // Draw Title (Centered)
+  ctx.font = `900 ${titleFontSize}px "Times New Roman",serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "top";
+  
+  // If title is too long, squash it
+  let titleWidth = ctx.measureText(title).width;
+  if (titleWidth > bodyMaxWidth) {
+    ctx.fillText(title, can.width / 2, margin, bodyMaxWidth);
+  } else {
+    ctx.fillText(title, can.width / 2, margin);
+  }
+  
+  // Draw a dividing line under title
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(margin, margin + titleHeight);
+  ctx.lineTo(can.width - margin, margin + titleHeight);
+  ctx.stroke();
+  
+  // Draw Body (Left Aligned)
+  ctx.font = `900 ${fontSize}px "Times New Roman",serif`;
+  ctx.textAlign = "left";
+  
+  let startY = margin + titleHeight + (fontSize);
+  for (let n = 0; n < bodyLines.length; n++) {
+    ctx.fillText(bodyLines[n], margin, startY + (n * bodyLineHeight));
+  }
+  
+  // Draw an outline around the whole card
+  let cardPad = 20;
+  ctx.lineWidth = Math.max(3, fontSize * 0.08);
+  ctx.strokeRect(cardPad, cardPad, can.width - (cardPad * 2), can.height - (cardPad * 2));
+  
+  if (typeof StackBlur !== 'undefined') {
+    StackBlur.canvasRGBA(can, 0, 0, can.width, can.height, 1);
+  }
+}
+
+function generate_card_text() {
+  let can = document.getElementById('eva-card');
+  if (!can) return;
+  
+  let titleEl = document.getElementById('cardTitleText');
+  let bodyEl = document.getElementById('cardBodyText');
+  let fontSizeEl = document.getElementById('cardFontSize');
+  let widthEl = document.getElementById('cardWidth');
+  
+  let title = titleEl ? titleEl.value : "";
+  let body = bodyEl ? bodyEl.value : "";
+  let fontSize = fontSizeEl ? parseInt(fontSizeEl.value) || 40 : 40;
+  let cardWidth = widthEl ? parseInt(widthEl.value) || 900 : 900;
+  
+  draw_card_text(can, title, body, fontSize, cardWidth);
+}
+
+function download_card_text(el) {
+  generate_card_text();
+  let can = document.getElementById('eva-card');
+  if (can) {
+    el.href = can.toDataURL("image/png");
+  }
+}
+
+generate_card_text();
+setTimeout(function() {
+  return generate_card_text();
+}, 100);
+
